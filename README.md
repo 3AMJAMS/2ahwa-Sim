@@ -6,7 +6,7 @@ An Egyptian-Arabic ahwa/bartending-style game. You play as **سيد (Sayed)**, s
 - **Language:** Egyptian Ammiya Arabic (RTL) at launch; English toggle added in Phase F
 - **Launch platform:** itch.io first; mobile app stores as a later stretch goal
 - **Telemetry:** PostHog over HTTP, plus crash reporting with Sentry (both Phase B)
-- **Design bible:** see `roadmap.md` (production plan — phases, menu, economy, benchmarks)
+- **Roadmap:** see `roadmap.md` (short: where we are, phases A–G, what's cut, what's parked)
 - **Implementation reference:** see `technical-blueprint.md` (folder structure, data schemas, state machines, save system, telemetry, fonts)
 - **Production status:** see `production-checklist.md` (art style guide, onboarding, QA loop, store/legal readiness, performance budget)
 

@@ -1,17 +1,17 @@
 # Production Checklist — Status
 
-Companion to `roadmap.md` (v6, phases A–G) and `technical-blueprint.md`. Most items below are
+Companion to `roadmap.md` (phases A–G) and `technical-blueprint.md`. Most items below are
 resolved; kept here as a single reference so nothing gets re-litigated by accident.
 
 Old phase numbers map to the new letters as follows: old Phase 1 → done / A · old Phase 2 → done / B
 (telemetry now PostHog) · old Phase 3 → B (upgrade shop) and D (personas, WAHSH gate, shisha,
 new-station triggers) · old Phase 4 → E (Rush Hour) and F · old Phase 5 → C (itch.io page) and F
-(paid launch) · old Phase 6 → F and G. See roadmap.md's "Plan at a glance".
+(paid launch) · old Phase 6 → F and G.
 
 ---
 
 ## 1. Art & Visual Style Guide — LOCKED
-See roadmap.md's "Art Style Guide" section: blocky 3D ("voxel" low-poly) since the 30 Sep 2026
+Blocky 3D ("voxel" low-poly) since the 30 Sep 2026
 rebuild — flat-shaded, colours in the vertices, one mesh per object, rounded where it matters. The
 street keeps the old 2:1 isometric angle and scale through an orthographic camera; the prep station
 is a perspective view inside FIFI's trunk. Characters are blocky, ~5 heads tall. Night-street palette
