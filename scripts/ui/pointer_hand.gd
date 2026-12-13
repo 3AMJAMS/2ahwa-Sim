@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 func _draw_hand() -> void:
 	var shapes := [
 		_capsule(Vector2(0, 4), Vector2(0, 50), 11.0),
-		PrepIcons._rrect(Rect2(-17, 40, 46, 48), 16),
+		Shapes.rrect(Rect2(-17, 40, 46, 48), 16),
 		_capsule(Vector2(10, 46), Vector2(24, 46), 8.0),
 		_capsule(Vector2(12, 60), Vector2(27, 60), 8.0),
 		_capsule(Vector2(12, 74), Vector2(26, 74), 8.0),
@@ -42,7 +42,7 @@ func _draw_hand() -> void:
 	for y in [53.0, 67.0]:
 		_body.draw_line(Vector2(12, y), Vector2(24, y), Color(LINE, 0.5), 2.0, true)
 	_body.draw_line(Vector2(-3, 20), Vector2(-3, 38), Color(1, 1, 1, 0.8), 3.0, true)
-	var cuff := PrepIcons._rrect(Rect2(-15, 86, 42, 16), 5)
+	var cuff := Shapes.rrect(Rect2(-15, 86, 42, 16), 5)
 	_body.draw_colored_polygon(Geometry2D.offset_polygon(cuff, 3.5)[0], LINE)
 	_body.draw_colored_polygon(cuff, Color("e0a458"))
 	_body.draw_line(Vector2(-12, 91), Vector2(24, 91), Color(1, 1, 1, 0.35), 2.0)

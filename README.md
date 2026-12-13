@@ -1,82 +1,61 @@
 # 2ahwa Sim (قهوجي)
 
-An Egyptian-Arabic ahwa/bartending-style game. You play as **سيد (Sayed)**, starting out of the trunk of his hatchback **FIFI**, upgrading to the **WAHSH** SUV stand, and working his way up to running a full ahwa.
+A small Egyptian tea tycoon. You're **سيد (Sayed)**, selling tea out of the trunk of his hatchback **FIFI** on a
+Cairo street, and growing it into a chain: better kit, a helper, then new spots that earn while you play.
 
-- **Engine:** Godot 4.x
-- **Language:** Egyptian Ammiya Arabic (RTL) at launch; English toggle added in Phase 6
-- **Launch platform:** itch.io first; mobile app stores as a later stretch goal
-- **Telemetry:** GameAnalytics SDK
-- **Design bible:** see `roadmap.md` (production plan — phases, menu, economy, benchmarks)
-- **Implementation reference:** see `technical-blueprint.md` (folder structure, data schemas, state machines, save system, telemetry, fonts)
-- **Production status:** see `production-checklist.md` (art style guide, onboarding, QA loop, store/legal readiness, performance budget)
+- **Engine:** Godot 4.x, blocky 3D built in code
+- **Language:** Egyptian Ammiya Arabic (RTL); English later
+- **Launch:** itch.io first; phone stores later, maybe
+- **Roadmap:** `roadmap.md` (short) and the [live page](https://claude.ai/artifact/NtcwuP77SRERwZJrs6BeEo)
 
-## Status
-Phase 0 (Foundation) — premise, art style, engine, vehicle names (FIFI + WAHSH), and launch platform locked.
+## How it plays
+- **One customer at a time** pulls up by car or walks up and shouts an order (any of FIFI's twelve hot and iced
+  drinks, with a sugar grade). The order stays in a bubble over them with a patience bar.
+- **Tap the customer** (or FIFI's trunk): Sayed gets up, makes it at the trunk while a ring fills (a few seconds),
+  and it's handed over. They pay the drink's price, a bit less if they waited long. If their patience runs out
+  they leave.
+- **The shop (المحل)** is where the money goes:
+  - **Upgrades:** a stronger burner (faster), better tea and coffee (worth more), a sign (customers come sooner),
+    chairs and tables (they wait longer), fairy lights and bunting (more takings after dark). The chairs, sign
+    and lights show up round FIFI as you buy them.
+  - **The helper (حمادة):** makes drinks on his own without a tap; each level he's quicker.
+  - **New spots:** WAHSH, then ahwas and cafés. Each pays in every game hour.
+- **A day is 15 minutes** (4 pm to 4 am). Tap **روّح** to stop early. It ends on Sayed's dawn receipt: orders
+  served, customers lost, what the spots brought in, the takings.
+- **Sayed's tutorial** on a new save: the street, the first customer, where the money goes, the shop.
+- **Testing:** hold the day/clock/money line for a second to show the FPS readout. Five quick taps on it wipe
+  the save. Space/Enter makes the order on desktop.
 
-Phase 1 (Core Minigame) — in progress. Playable loop: tap FIFI's trunk → fade to the flat prep station →
-pick the ingredients from the tray → pick the tool (the كنكة on the fire or the blender) → make the order
-(شاي كشري, قهوة تركي, كركديه; the iced ones — كركديه ساقع, شاي ساقع — are brewed then get ice cubes) →
-fade back to the street and hand it over. FIFI's menu is hot drinks only for now; fruit drinks come at higher tiers.
-The first order is always شاي كشري, then orders rotate at random.
+## Play it
+- **Web / iPhone:** https://3amjams.github.io/2ahwa-Sim/ (published by `.github/workflows/web.yml` on every merge
+  to `main`). On iPhone open it in Safari → Share → **Add to Home Screen**.
+- **Android:** the APK (export preset "Android", arm64).
+- **Godot:** open the folder in Godot 4.3+ and press Play (`scenes/main.tscn`).
 
-Phase 2 (Station Loop) — in progress: customers, order tickets, patience, serving and tips on the street.
-First launch plays Sayed's tutorial (street, first order, each tool the first time it's used).
+## Keeping it smooth
+Everything is built from blocks by `scripts/vox/vox.gd` into one mesh per object, so a car or a building is a
+handful of draw calls. Lighting is per pixel near the camera and per vertex on the big flat street; the lamps'
+pools are painted on rather than real lights. The 3D renders at 75% of the screen (the UI stays sharp), and
+`FrameGovernor` lowers that by itself if the phone can't keep up (down to 50%, then turns the glow off) and
+raises it again when there's room.
 
-## Running Phase 1
-Open the folder in Godot 4.3+ and press Play (`scenes/main.tscn`).
-- **Customers pull up to FIFI**, parked in the slow lane (البطيء): most drive up, stop behind her or beside the
-  trunk, wind the window down and order; the rest walk up the pavement. Each shouts their order; it's clipped to a ticket at the top of the screen with a
-  patience bar. **Tap the trunk** (makes whoever is most impatient), the ticket, or the customer to make an order;
-  once it's made, **tap the customer to serve it** (the cup goes in through the car window, then they drive off). Tips are paid on serving and shrink the longer they waited;
-  customers who run out of patience walk off. Space/Enter opens the trunk on desktop.
-- **Pick what goes in it** from the tray at the bottom — شاي, بن, كركديه — then **pick the tool** (الكنكة).
-  Iced drinks then ask for ice: **tap the ice card once per cube** and watch them drop into the glass. Each wrong pick shakes
-  the car and takes 20% off the tip (down to half).
-- **Sayed's tutorial** runs on a new save: he walks you round the street, through your first order, and
-  explains the stove and the blender the first time you use each. "تخطّي الشرح" turns it off for that save.
-- **Hot orders — tap the stove** when the foam (الوش) rises over the كنكة's rim and the side bar turns green (65–85%):
-  Sayed takes it off the fire and pours it into the glass. A perfect brew pays full tips; outside the
-  green pays half; leaving it on until the bar tops out boils it over and burns the tea.
-- **Blended orders (later tiers) — the blender runs by itself.** Press and hold (or hold Space) for turbo: it finishes faster
-  and pays more, but heats the motor. Let go when the lights and the thin bar turn red — stay in the red
-  too long and the thermal cut-out trips: the motor stops until it cools, so the drink comes out later
-  and tips drop.
-- **The day doesn't end by itself.** The clock starts at 4 pm and runs 1 game minute per real second, through
-  sunset and night (the sodium streetlights and LED strips come on) and round again. Tap **🏠 روّح** to go home:
-  you see the day's takings, the day number goes up and the next day starts at 4 pm.
-- Progress (money, day) is saved to `user://save.tres` on day end, on purchase, and when the app is paused/closed.
-
-### Visual effects
-The project uses Godot's built-in effects, so run it with the **Mobile** (or Forward+) renderer to see them:
-HDR 2D + glow (`rendering/viewport/hdr_2d`, `WorldEnvironment` in `scenes/main.tscn`), `PointLight2D` streetlights,
-`CPUParticles2D` moths/dust, and shaders in `shaders/` (heat haze over the stove, screen vignette).
-Anything that should glow is drawn with a colour brighter than white (`StationArt.hdr()`).
-Haptics use `Input.vibrate_handheld()`: add the **VIBRATE** permission when you set up the Android export preset.
-
-### Project layout
+## Project layout
 | Path | What |
 |---|---|
-| `scripts/main.gd` | WORLD ↔ PREP state machine + fades |
-| `scripts/stations/heat_gauge.gd` | Hot brew timing + scoring (tap in the green zone) |
-| `scripts/stations/kanaka_stove.gd` | Stove art: gas ring, كنكة, boiling/foam, pour into a glass or فنجان, boil-over |
-| `scripts/stations/blend_gauge.gd` | Cold blender timing + scoring (hold for turbo, don't overheat the motor) |
-| `scripts/stations/blender_view.gd` | Blender art: chunks blending down, vortex, motor lights/smoke, pour, cut-out |
-| `scripts/stations/trunk_backdrop.gd` | The prep screen's car: raised hatch, trunk interior + supply rack, LED strips, rear panel, lamps, plate, bumper, road and tyres below |
-| `scripts/stations/sky_art.gd` | The prep station's static sky: clouds rolled per day, sun on its arc, stars, the moon in its phase for the game day |
-| `scripts/stations/side_scenery.gd` | The street around the prep panel on wider/taller screens (buildings, road, painted kerb, pavement, streetlights) |
-| `scripts/world/traffic.gd`, `street_vehicle.gd` | Passing traffic at FIFI's scale (taxis, saloons, microbuses, pickups, tuk-tuks, scooters) that keeps its distance in lane |
-| `scripts/world/customer.gd`, `customer_queue.gd` | Customers: drive-bys (pull in behind or beside FIFI, window down, order, drive off) and walkers (animated walk cycle), shouting the order, patience, served/angry exits |
-| `scripts/ui/ticket_rail.gd` | Order tickets along the top of the street view |
-| `scripts/world/sidewalk_furniture.gd` | Sayed's folding lawn chair, his tea and his radio on the pavement (customer seating comes later as an upgrade) |
-| `scripts/stations/station_art.gd` | Shared drawing kit for the station art (scene scaling, counter, glows, particles) |
-| `scripts/stations/prep_station.gd` | Runs an order: ingredients → tool → gauge, pays tips (docked for wrong picks), tutorial hooks |
-| `scripts/stations/prep_picker.gd`, `pick_card.gd`, `prep_icons.gd` | The pick tray, its cards, and their procedural icons (ingredients and tools) |
-| `scripts/autoload/tutorial.gd`, `scripts/ui/` | Sayed's tutorial: plays each walkthrough once (`tutorials_seen` in the save); coach overlay with spotlight shader, speech bubble, portrait and pointing hand |
-| `scripts/world/` | Isometric street (four-lane road, painted kerbs, pavements, Cairo streetlights) + placeholder FIFI (procedural yellow Fiat 127-style hatchback, hatch up with the kit in the trunk, LED strips, fruit ice box on the pavement; swap for art later) |
-| `scripts/autoload/` | `GameData` (JSON content), `SaveSystem`, `Economy`, `DayClock` (time of day, sky and lighting), `Tutorial` |
-| `data/*.json` | Menu (each drink's `ingredients` and its colours under `look`), pickable ingredients/tools (`prep_items.json`), equipment/upgrades, venue tiers — edit these, not scripts, to tune |
-| `localization/ar_EG.csv` | All UI strings as translation keys |
-| `assets/fonts/` | Cairo (OFL) — Arabic + Latin subsets |
-
-## Live roadmap
-https://claude.ai/artifact/NtcwuP77SRERwZJrs6BeEo
+| `scripts/main.gd` | The shift: orders, making and handing over, paying, the helper, spot income, day end |
+| `scripts/world/world_host.gd` | The street view: camera, overlay (labels, bubbles, the making ring), taps |
+| `scripts/world/stand_crew.gd` | Who makes the drinks at the trunk: Sayed, or the helper once hired |
+| `scripts/world/stand_decor.gd` | The stand's clutter and what the upgrades add round FIFI (tables, sign, flag, lights) |
+| `scripts/world/fifi3d.gd` | FIFI: the car, her trunk kit, hatch, LED strips, steam when a drink's on |
+| `scripts/world/street3d.gd`, `day_light3d.gd` | The street, shops, streetlights; sun, moon and sky |
+| `scripts/world/customer.gd`, `customer_queue.gd` | Customers on foot or by car, one at a time |
+| `scripts/world/street_vehicle.gd`, `traffic.gd` | Traffic |
+| `scripts/world/sidewalk_furniture.gd`, `sayed_figure.gd`, `street_cat.gd` | Sayed's chair and radio, Sayed, the cat |
+| `scripts/world/frame_governor.gd` | Automatic resolution for slower phones |
+| `scripts/vox/` | The block-mesh builder and blocky people |
+| `scripts/ui/` | The shop, the dawn receipt, the tutorial overlay, the FPS readout |
+| `scripts/autoload/` | `GameData` (JSON content), `Economy` (money, upgrades, spots), `SaveSystem`, `DayClock`, `Tutorial` |
+| `data/menu_items.json` | The drinks: name, shouts, price, how long they take, colours |
+| `data/upgrades.json`, `data/spots.json` | Upgrade levels and prices (the helper is one), the spots and what they pay |
+| `localization/ar_EG.csv` | All the game's text |
+| `later/` | Things parked for later (Godot ignores it); see `later/README.md` |

@@ -1,98 +1,133 @@
 keys,ar_EG
-PREP_TEA_KOSHARI,شاي كشري
-PREP_COFFEE_TURKISH,قهوة تركي
-PREP_KARKADE_HOT,كركديه سخن
-PREP_KARKADE_COLD,كركديه ساقع
-PREP_MANGO,عصير مانجا
-PREP_ORDER_TITLE,الطلب
-PREP_WAITING,"استنى... لسه بيسخن"
-PREP_WOSH_RISING,"الوش جاي! اضغط"
-PREP_TOO_HOT,"درجة حرارة عالية!"
-PREP_BURNT,"فار واتحرق!"
-PREP_PERFECT,"مظبوط! تسلم إيدك"
-PREP_LUKEWARM,"دافي شوية"
-PREP_BLEND_HOLD,"الخلاط شغال... دوس باستمرار عشان تسرّعه"
-PREP_BLEND_OVERHEAT,"الموتور سخن وفصل... استنى لما يبرد"
-PREP_BLEND_DONE,"العصير جاهز"
-PREP_BLEND_TURBO,"تيربو!"
-PREP_BLEND_WARM,"الموتور بيسخن... سيبه شوية"
-PREP_BLEND_TOO_HOT,"سيبه! الموتور هيولع"
-RESULT_SUCCESS,"مظبوط!"
-RESULT_OK,"ماشي الحال"
-RESULT_FAIL,"حرقت!"
-RESULT_TIPS,"بقشيش: {amount} ج.م"
-UI_TAP_TO_STOP,"[اضغط للإيقاف]"
-UI_HOLD_TO_BLEND,"[دوس باستمرار للتيربو]"
-UI_RETURNING,"عودة للشارع..."
-UI_GO_HOME,"روّح"
-UI_DAY_OVER,"اليوم {day} خلص\nكسبت {amount} ج.م\nقدّمت {served} طلب، و{failed} مشيوا زعلانين\n\nيوم جديد..."
-UI_TAP_TRUNK,"اضغط على شنطة فيفي عشان تحضّر الطلب"
-UI_WALLET,"الفلوس: {amount} ج.م"
-UI_DAY,"اليوم {day}"
+DRINK_TEA_KOSHARI,شاي كشري
+DRINK_COFFEE_TURKISH,قهوة تركي
+DRINK_KARKADE_HOT,كركديه سخن
+DRINK_KARKADE_COLD,كركديه ساقع
+UI_RETURNING,عودة للشارع...
+UI_GO_HOME,روّح
+UI_WALLET,الفلوس: {amount} ج.م
+UI_DAY,اليوم {day}
 UI_CURRENCY,ج.م
-ING_TEA,شاي
-ING_COFFEE,بن
-ING_KARKADE,كركديه
-ING_MANGO,مانجا
-ING_ICE,تلج
-TOOL_STOVE,الكنكة
-TOOL_BLENDER,الخلاط
-PREP_PICK_INGREDIENTS,"اختار المكونات"
-PREP_PICK_TOOL,"هتعمله على إيه؟"
-PREP_WRONG_PICK,"لأ، مش ده!"
 TUT_SAYED,سيد
-TUT_SKIP,"تخطّي الشرح"
-TUT_TAP_CONTINUE,"اضغط في أي حتة عشان تكمّل"
-TUT_WELCOME,"أهلاً يا معلم! أنا سيد، ودي فيفي... عربيتي وقهوتي في نفس الوقت. تعالى أوريك الشغل."
-TUT_HUD,"هنا رقم اليوم، والساعة، والفلوس اللي في جيبك."
-TUT_GO_HOME,"لما تتعب دوس روّح. اليوم يقفل وتشوف كسبت كام، وبكرة يوم جديد."
-TUT_TAP_TRUNK,"جالك زبون! اضغط على شنطة فيفي عشان تحضّر الطلب."
-TUT_ORDER,"ده الطلب: {order}. يلا نحضّره!"
-TUT_PICK_INGREDIENTS,"الأول اختار المكونات من الصينية. {order} محتاج {item}."
-TUT_PICK_MORE,"و{item} كمان!"
-TUT_PICK_TOOL_STOVE,"دلوقتي العدة: ده بيتعمل في الكنكة على النار."
-TUT_PICK_TOOL_BLENDER,"دلوقتي العدة: ده بيتعمل في الخلاط."
-TUT_HOT_GAUGE,"الكنكة هتسخن لوحدها. استنى لما الوش يطلع والمؤشر يدخل في الأخضر... ساعتها اضغط!"
-TUT_HOT_WARN,"بس متسيبهاش كتير، هتفور وتتحرق والزبون يمشي زعلان."
-TUT_COLD_GAUGE,"الخلاط بيشتغل لوحده. دوس عليه باستمرار عشان التيربو يخلّص أسرع."
-TUT_COLD_WARN,"وخلي عينك على عداد الموتور: لو فضل في الأحمر هيفصل ويستنى يبرد."
-TUT_FIRST_TIPS,"تسلم إيدك! البقشيش بيروح في جيبك، وكل ما تظبط أكتر وتختار صح من غير غلط، الزبون يدّيك أكتر."
-UI_RESET_CONFIRM,"تمسح كل التقدم وتبدأ من الأول؟ (الفلوس والأيام، والشرح هيظهر تاني)"
-UI_RESET_YES,"امسح وابدأ"
-UI_RESET_NO,"لأ"
-RESULT_READY,"جاهز! قدّمه للزبون"
-UI_TAP_CUSTOMER,"الطلب جاهز: اضغط على الزبون عشان تقدّمه"
-UI_WAITING_CUSTOMERS,"مستني زباين..."
-UI_NO_ORDERS,"مفيش طلبات دلوقتي"
-UI_SERVE_FIRST,"قدّم الطلب اللي في إيدك الأول"
-UI_WRONG_CUSTOMER,"ده مش طلبه!"
-UI_CUSTOMER_GONE,"الزبون زهق ومشي... الطلب راح"
-TUT_CUSTOMER,"جالك أول زبون! وقف بعربيته ورا فيفي ونزّل الإزاز وقال طلبه. وفوقه عداد صبره: لو خلص هيمشي زعلان."
-TUT_TICKET,"والطلب بيتعلّق هنا على تذكرة. اضغط على التذكرة أو على شنطة فيفي عشان تحضّره."
-TUT_SERVE,"الشاي جاهز! اضغط على الزبون عشان تقدّمه... كل ما تقدّم أسرع البقشيش يزيد."
-CUST_THANKS_1,"تسلم إيدك يا معلم!"
-CUST_THANKS_2,"الله ينور!"
-CUST_THANKS_3,"ربنا يخليك"
-CUST_ANGRY_1,"إيه ده؟ أنا ماشي!"
-CUST_ANGRY_2,"طولت أوي يا ريس..."
-SHOUT_TEA_1,"واحد شاي كشري يا معلم!"
-SHOUT_TEA_2,"شاي كشري لو سمحت"
-SHOUT_TEA_3,"ظبّطلي كوباية شاي كشري يا ريس"
-SHOUT_COFFEE_1,"واحد قهوة تركي يا معلم!"
-SHOUT_COFFEE_2,"قهوة تركي بسرعة يا باشا"
-SHOUT_COFFEE_3,"فنجان قهوة تركي الله يخليك"
-SHOUT_KARKADE_HOT_1,"واحد كركديه سخن يا ريس"
-SHOUT_KARKADE_HOT_2,"كركديه سخن لو سمحت"
-SHOUT_KARKADE_HOT_3,"عايز كركديه سخن يا معلم"
-SHOUT_KARKADE_COLD_1,"كركديه ساقع الله يخليك، الجو نار!"
-SHOUT_KARKADE_COLD_2,"واحد كركديه ساقع يا ريس"
-SHOUT_KARKADE_COLD_3,"كركديه ساقع بتلج كتير!"
-SHOUT_MANGO_1,"عصير مانجا يا معلم!"
-SHOUT_MANGO_2,"واحد مانجا لو سمحت"
-SHOUT_MANGO_3,"مانجا ساقعة يا ريس"
-PREP_ICED_TEA,"شاي ساقع"
-PREP_ADD_ICE,"ضيف التلج"
-TUT_ADD_ICE,"{order} بيتعمل في الكنكة وبعدين يتصب على تلج: دوس على التلج {count} مرات عشان تنزّل المكعبات."
-SHOUT_ICED_TEA_1,"واحد شاي ساقع يا معلم، الدنيا حر!"
-SHOUT_ICED_TEA_2,"شاي ساقع بتلج لو سمحت"
-SHOUT_ICED_TEA_3,"عايز آيس تي يا ريس"
+TUT_SKIP,تخطّي الشرح
+TUT_TAP_CONTINUE,اضغط في أي حتة عشان تكمّل
+TUT_WELCOME,أهلاً يا معلم! أنا سيد، ودي فيفي... عربيتي وقهوتي في نفس الوقت. تعالى أوريك الشغل.
+TUT_HUD,هنا رقم اليوم، والساعة، والفلوس اللي في جيبك.
+TUT_GO_HOME,الوردية من ٤ العصر لـ ٤ الفجر، وبعدها بنروّح لوحدنا. ولو تعبت قبلها دوس روّح: اليوم يقفل وتشوف كسبت كام، وبكرة يوم جديد.
+TUT_FIRST_TIPS,تسلم إيدك! الفلوس بتروح في جيبك هنا، وكل ما الطلب يطلع أسرع الزبون يدفع أكتر.
+UI_RESET_CONFIRM,تمسح كل التقدم وتبدأ من الأول؟ (الفلوس والأيام، والشرح هيظهر تاني)
+UI_RESET_YES,امسح وابدأ
+UI_RESET_NO,لأ
+UI_TAP_CUSTOMER,دوس على الزبون عشان نعمله طلبه
+UI_WAITING_CUSTOMERS,مستني زباين...
+UI_NO_ORDERS,مفيش طلبات دلوقتي
+UI_CUSTOMER_GONE,الزبون زهق ومشي... الطلب راح
+TUT_CUSTOMER,جالك أول زبون! وفوقه عداد صبره: لو خلص هيمشي زعلان. دوس عليه وأنا أقوم أعمله طلبه.
+CUST_THANKS_1,تسلم إيدك يا معلم!
+CUST_THANKS_2,الله ينور!
+CUST_THANKS_3,ربنا يخليك
+CUST_ANGRY_1,إيه ده؟ أنا ماشي!
+CUST_ANGRY_2,طولت أوي يا ريس...
+SHOUT_TEA_1,واحد شاي كشري {sugar} يا معلم!
+SHOUT_TEA_2,شاي كشري {sugar} لو سمحت
+SHOUT_TEA_3,ظبّطلي كوباية شاي كشري {sugar} يا ريس
+SHOUT_COFFEE_1,واحد قهوة تركي {sugar} يا معلم!
+SHOUT_COFFEE_2,قهوة {sugar} بسرعة يا باشا
+SHOUT_COFFEE_3,فنجان قهوة تركي {sugar} الله يخليك
+SHOUT_KARKADE_HOT_1,واحد كركديه سخن يا ريس
+SHOUT_KARKADE_HOT_2,كركديه سخن لو سمحت
+SHOUT_KARKADE_HOT_3,عايز كركديه سخن يا معلم
+SHOUT_KARKADE_COLD_1,كركديه ساقع الله يخليك، الجو نار!
+SHOUT_KARKADE_COLD_2,واحد كركديه ساقع يا ريس
+SHOUT_KARKADE_COLD_3,كركديه ساقع بتلج كتير!
+DRINK_ICED_TEA,شاي ساقع
+SHOUT_ICED_TEA_1,واحد شاي ساقع يا معلم، الدنيا حر!
+SHOUT_ICED_TEA_2,شاي ساقع بتلج لو سمحت
+SHOUT_ICED_TEA_3,عايز آيس تي يا ريس
+DRINK_TEA_FATLA,شاي فتلة
+DRINK_TEA_WHITE,شاي على مية بيضا
+SHOUT_FATLA_1,واحد شاي فتلة {sugar} يا معلم!
+SHOUT_FATLA_2,شاي فتلة {sugar} الله يخليك
+SHOUT_FATLA_3,كوباية شاي فتلة {sugar} على السريع
+SHOUT_WHITE_1,واحد شاي على مية بيضا {sugar} يا معلم!
+SHOUT_WHITE_2,شاي على مية بيضا {sugar}... ومتقلّبهوش أنا هقلّبه
+SHOUT_WHITE_3,ظبّطلي شاي على مية بيضا {sugar} يا ريس
+SUGAR_SADA,سادة
+SUGAR_RIHA,عالريحة
+SUGAR_MAZBOOT,مظبوط
+SUGAR_MANO,مانو
+SUGAR_ZIYADA,زيادة
+UI_SUMMARY_TITLE,حساب اليوم {day}
+UI_SUMMARY_SERVED,طلبات اتقدّمت
+UI_SUMMARY_LOST,زباين مشيوا زعلانين
+UI_SUMMARY_TIPS,الغلّة
+UI_SUMMARY_STAMP,خالص
+UI_SUMMARY_NEXT,يوم جديد
+UI_SUMMARY_CLOSED,الساعة بقت ٤ الفجر، نلم الحاجة ونروّح.
+UI_SUMMARY_LINE_GOOD,يوم حلو يا معلم. نروّح نرتاح ونرجع بكرة.
+UI_SUMMARY_LINE_PERFECT,ولا زبون مشي زعلان! تسلم إيدك، بكرة أحلى.
+UI_SUMMARY_LINE_QUIET,يوم هادي... بكرة يبقى أحسن إن شاء الله.
+DRINK_TEA_MINT,شاي بالنعناع
+DRINK_TEA_MILK,شاي بلبن
+DRINK_ANISE,ينسون
+DRINK_CINNAMON,قرفة
+DRINK_CINNAMON_MILK,قرفة باللبن
+SHOUT_MINT_1,واحد شاي بالنعناع {sugar} يا معلم!
+SHOUT_MINT_2,شاي بنعناع {sugar} لو سمحت
+SHOUT_MINT_3,كوباية شاي بالنعناع {sugar} تروّق الدماغ
+SHOUT_MILK_TEA_1,واحد شاي بلبن {sugar} يا ريس
+SHOUT_MILK_TEA_2,شاي بلبن {sugar} الله يخليك
+SHOUT_MILK_TEA_3,عايز شاي بلبن {sugar} سخن
+SHOUT_ANISE_1,واحد ينسون {sugar} يا معلم
+SHOUT_ANISE_2,ينسون {sugar} لو سمحت، عندي برد
+SHOUT_ANISE_3,كوباية ينسون {sugar} على السريع
+SHOUT_CINNAMON_1,واحد قرفة {sugar} يا ريس
+SHOUT_CINNAMON_2,قرفة {sugar} لو سمحت
+SHOUT_CINNAMON_3,عايز قرفة {sugar} تدفّيني
+SHOUT_CINNAMON_MILK_1,واحد قرفة باللبن {sugar} يا معلم
+SHOUT_CINNAMON_MILK_2,قرفة باللبن {sugar} الله يخليك
+SHOUT_CINNAMON_MILK_3,كوباية قرفة باللبن {sugar} سخنة
+SAYED_LINE_1,أهلاً يا باشا!
+SAYED_LINE_2,الشاي على النار، اصبر عليا شوية
+SAYED_LINE_3,الحال ماشي والحمد لله
+SAYED_LINE_4,القطة دي نايمة طول النهار، عيشة مرتاحة
+SAYED_LINE_5,يا سلام على الراديو ده!
+SAYED_LINE_6,اشرب شاي ومتشيلش هم
+UI_SHOP,المحل
+UI_SHOP_TITLE,كبّر الشغل
+UI_SHOP_MONEY,معاك {amount} ج.م
+UI_SHOP_CLOSE,رجوع
+UI_SHOP_STAND,العربية
+UI_SHOP_CREW,الصبي
+UI_SHOP_SPOTS,فروع جديدة
+UI_SHOP_MAXED,على الآخر
+UI_SHOP_OWNED,بتاعك
+UI_SHOP_LEVEL,مستوى {lv} من {max}
+UI_SPOT_INCOME,بيجيب {amount} ج.م في الساعة
+UI_SPOTS_TOTAL,الفروع كلها بتجيب {amount} ج.م في الساعة وانت قاعد
+UI_SUMMARY_SPOTS,من الفروع
+UI_MAKING,الطلب على النار...
+UI_HELPER_COMING,حمادة شاف الطلب وجاي يعمله
+UP_BURNER,بوتاجاز أقوى
+UP_BURNER_DESC,النار أعلى، والطلب يخلص أسرع
+UP_TEA,شاي وبن أحسن
+UP_TEA_DESC,صنف أحسن، والزبون يدفع أكتر
+UP_SIGN,يافطة
+UP_SIGN_DESC,الناس تشوفك من بعيد، والزباين تيجي أسرع
+UP_CHAIRS,كراسي وترابيزات
+UP_CHAIRS_DESC,الزبون يستنى براحته ومايزهقش بسرعة
+UP_LIGHTS,زينة ولمبات
+UP_LIGHTS_DESC,الليل يحلو، والغلّة بعد المغرب تزيد
+UP_HELPER,حمادة صبي القهوة
+UP_HELPER_DESC,بيعمل الطلبات لوحده من غير ما تدوس، وكل مستوى يبقى أسرع
+SPOT_WAHSH,جيب الوحش
+SPOT_WAHSH_DESC,عربية تانية في شارع تاني، وصبي بيشغّلها
+SPOT_BALADI,قهوة بلدي
+SPOT_BALADI_DESC,قهوة صغيرة على الناصية
+SPOT_BALADI_BUSY,قهوة بلدي في حتة زحمة
+SPOT_BALADI_BUSY_DESC,قهوة أكبر في شارع مايناموش
+SPOT_HISTORIC,قهوة تراثية
+SPOT_HISTORIC_DESC,قهوة قديمة في الحسين، سياح وأهل البلد
+SPOT_MODERN,كافيه حديث
+SPOT_MODERN_DESC,كافيه في الزمالك، والطلبات غالية
+TUT_SHOP,ومن المحل تصرف الفلوس دي: تطويرات للعربية، صبي يشتغل معاك، وفروع جديدة تجيبلك فلوس وانت قاعد.

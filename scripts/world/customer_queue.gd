@@ -1,11 +1,12 @@
 class_name CustomerQueue
-extends Node2D
+extends Node3D
 ## Brings customers to FIFI, parked in the slow lane (البطيء) by the kerb.
 ## Most come by car, as they do at Cairo's coffee cars: a car pulls up behind
 ## FIFI or stops beside her in the next lane, winds the window down and
-## orders. The rest walk up the pavement to a spot by the trunk. Y-sorted so
-## nearer figures overlap farther ones; each customer's bubble and patience
-## bar live here too (drawn over FIFI), following their car.
+## orders. The rest walk up the pavement to a spot by the trunk. One
+## customer at a time: the next turns up a little after the last one leaves
+## (sooner with the sign upgrade). Each customer's bubble and patience bar
+## ride on the street's overlay.
 ## While Sayed's first-serve tutorial is pending, a single patient customer
 ## pulls up behind FIFI and orders شاي كشري.
 
@@ -27,18 +28,22 @@ const FIFI_REAR_U := 4.15
 const CAR_BEHIND := 0
 const CAR_BESIDE := 1
 const TUTORIAL_ORDER := "tea_koshari"
+const TUTORIAL_SUGAR := "mazboot"
 const CAR_KINDS := [StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.TAXI,
 	StreetVehicle.Kind.PICKUP, StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.MICROBUS]
 
-## Seconds between arrivals, each customer's patience (Phase 3 swaps in
-## per-archetype patience), and the share who come by car.
-@export var arrival_gap := Vector2(9.0, 18.0)
-@export var patience_range := Vector2(80.0, 110.0)
+## Seconds from one customer leaving to the next setting off (before the
+## sign upgrade), each customer's patience (before the chairs), and the
+## share who come by car.
+@export var arrival_gap := Vector2(1.5, 4.0)
+@export var patience_range := Vector2(25.0, 35.0)
 @export_range(0.0, 1.0) var by_car_share := 0.65
 
 var open := true
-## The street's traffic, which drives the customer cars (set by WorldHost).
+## The street's traffic, which drives the customer cars, and the street
+## itself (camera and overlay for the bubbles); both set by WorldHost.
 var traffic: Traffic
+var host: Node3D
 
 var _rng := RandomNumberGenerator.new()
 var _wait := 1.5
@@ -47,20 +52,20 @@ var _car_spots := [null, null]   # Customer (or null) per car spot
 
 
 func _ready() -> void:
-	y_sort_enabled = true
 	_rng.randomize()
 
 
 func _process(delta: float) -> void:
 	if not open:
 		return
+	if not customers().is_empty():
+		_wait = _rng.randf_range(arrival_gap.x, arrival_gap.y) * Economy.arrival_factor()
+		return
 	_wait -= delta
 	if _wait > 0.0:
 		return
-	_wait = _rng.randf_range(arrival_gap.x, arrival_gap.y)
+	_wait = 1.0
 	var tutorial := Tutorial.pending("first_serve")
-	if tutorial and not customers().is_empty():
-		return
 	var order := TUTORIAL_ORDER if tutorial else GameData.pick_order(_rng, _last_order)
 	if order.is_empty():
 		return
@@ -79,19 +84,33 @@ func _process(delta: float) -> void:
 		_last_order = order
 
 
-func _shout_for(order: String) -> String:
+## The order in the customer's words, with their sugar grade worked in.
+func _shout_for(order: String, sugar: String) -> String:
 	var item := GameData.get_menu_item(order)
 	var shouts: Array = item.get("shout_keys", [])
-	return tr(shouts[_rng.randi() % shouts.size()]) if not shouts.is_empty() else tr(item.get("name_key", order))
+	var text: String = tr(shouts[_rng.randi() % shouts.size()]) if not shouts.is_empty() else tr(item.get("name_key", order))
+	if sugar.is_empty():
+		return text.replace(" {sugar}", "")
+	if not "{sugar}" in text:
+		return "%s %s" % [text, GameData.sugar_name(sugar)]
+	return text.format({"sugar": GameData.sugar_name(sugar)})
+
+
+func _sugar_for(order: String, tutorial: bool) -> String:
+	if tutorial:
+		return TUTORIAL_SUGAR
+	return GameData.pick_sugar(order, _rng)
 
 
 func _patience() -> float:
-	return _rng.randf_range(patience_range.x, patience_range.y)
+	return _rng.randf_range(patience_range.x, patience_range.y) * Economy.patience_factor()
 
 
 func _spawn_walker(order: String, slot: int, tutorial: bool) -> void:
 	var c := Customer.new()
-	c.setup(order, _shout_for(order), _patience(), SLOTS[slot], ENTRY_U + slot * 1.3)
+	var sugar := _sugar_for(order, tutorial)
+	c.setup(order, _shout_for(order, sugar), _patience(), SLOTS[slot], ENTRY_U + slot * 1.3)
+	c.sugar = sugar
 	c.patient = tutorial
 	c.set_meta("slot", slot)
 	_register(c)
@@ -114,7 +133,9 @@ func _spawn_car(order: String, spot: int, tutorial: bool) -> bool:
 	if car == null:
 		return false
 	var c := Customer.new()
-	c.setup_car(order, _shout_for(order), _patience(), car)
+	var sugar := _sugar_for(order, tutorial)
+	c.setup_car(order, _shout_for(order, sugar), _patience(), car)
+	c.sugar = sugar
 	c.patient = tutorial
 	_car_spots[spot] = c
 	_register(c)
@@ -131,6 +152,7 @@ func _spawn_car(order: String, spot: int, tutorial: bool) -> bool:
 
 
 func _register(c: Customer) -> void:
+	c.host = host
 	add_child(c)
 	c.ordered.connect(func() -> void: customer_ordered.emit(c))
 	c.tapped.connect(func() -> void: customer_tapped.emit(c))
@@ -155,15 +177,12 @@ func waiting() -> Array[Customer]:
 	return out
 
 
-## The order to make next: whoever has the least patience left.
-func most_urgent() -> Customer:
-	var best: Customer = null
+## The customer waiting for a drink nobody's making yet, if any.
+func next_order() -> Customer:
 	for c in waiting():
-		if c.drink_ready:
-			continue
-		if best == null or c.patience < best.patience:
-			best = c
-	return best
+		if not c.being_made:
+			return c
+	return null
 
 
 ## Day's over: everyone still here goes (no penalty).

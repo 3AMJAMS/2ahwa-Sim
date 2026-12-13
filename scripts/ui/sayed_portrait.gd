@@ -25,7 +25,7 @@ func _draw() -> void:
 	draw_circle(c, r - 4 * s, Color("e8b86a"))
 	draw_circle(c + Vector2(0, -8) * s, r * 0.72, Color("f2cf8a"))
 	# Everything below is clipped to the badge.
-	var badge := PrepIcons._ellipse(c, Vector2(r - 4 * s, r - 4 * s), 0.0, 40)
+	var badge := Shapes.ellipse(c, Vector2(r - 4 * s, r - 4 * s), 0.0, 40)
 	var p := func(x: float, y: float) -> Vector2: return c + Vector2(x, y) * s
 	# Shoulders in a checked shirt, towel over the left shoulder.
 	var shirt := PackedVector2Array([p.call(-70, 80), p.call(-62, 44), p.call(-30, 30), p.call(30, 30), p.call(62, 44),
@@ -50,8 +50,8 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([p.call(16, 30), p.call(0, 40), p.call(6, 46), p.call(24, 34)]), Color("e9e6df"))
 	# Ears, head, stubble along the jaw.
 	for side in [-1.0, 1.0]:
-		draw_colored_polygon(PrepIcons._ellipse(p.call(side * 29, -8), Vector2(6, 9) * s, 0.0, 12), SKIN_SHADE)
-		draw_colored_polygon(PrepIcons._ellipse(p.call(side * 29, -8), Vector2(3, 5) * s, 0.0, 10), SKIN.darkened(0.3))
+		draw_colored_polygon(Shapes.ellipse(p.call(side * 29, -8), Vector2(6, 9) * s, 0.0, 12), SKIN_SHADE)
+		draw_colored_polygon(Shapes.ellipse(p.call(side * 29, -8), Vector2(3, 5) * s, 0.0, 10), SKIN.darkened(0.3))
 	var head := PackedVector2Array()
 	for i in 28:
 		var a := TAU * i / 28.0
@@ -63,7 +63,7 @@ func _draw() -> void:
 		var a := PI * i / 14.0
 		stubble.append(p.call(cos(a) * 26 * 0.92, -2 + sin(a) * 26))
 	draw_colored_polygon(stubble, Color(HAIR, 0.22))
-	draw_colored_polygon(PrepIcons._ellipse(p.call(-12, -18), Vector2(8, 12) * s, 0.4, 12), Color(1, 1, 1, 0.08))
+	draw_colored_polygon(Shapes.ellipse(p.call(-12, -18), Vector2(8, 12) * s, 0.4, 12), Color(1, 1, 1, 0.08))
 	# Short hair with a side part.
 	var hair := PackedVector2Array([p.call(-29, -14), p.call(-30, -30), p.call(-20, -42), p.call(-4, -46), p.call(14, -44),
 		p.call(27, -34), p.call(29, -14), p.call(24, -26), p.call(8, -32), p.call(-10, -30), p.call(-24, -24)])
@@ -73,7 +73,7 @@ func _draw() -> void:
 	for side in [-1.0, 1.0]:
 		draw_colored_polygon(PackedVector2Array([p.call(side * 4, -17), p.call(side * 19, -19), p.call(side * 20, -15),
 			p.call(side * 5, -13)]), HAIR)
-		draw_colored_polygon(PrepIcons._ellipse(p.call(side * 11, -8), Vector2(4.5, 3) * s, 0.0, 10), Color("f4efe6"))
+		draw_colored_polygon(Shapes.ellipse(p.call(side * 11, -8), Vector2(4.5, 3) * s, 0.0, 10), Color("f4efe6"))
 		draw_circle(p.call(side * 11, -8), 2.4 * s, Color("2a1a10"))
 		draw_circle(p.call(side * 11 - 0.8, -9), 0.8 * s, Color.WHITE)
 	draw_colored_polygon(PackedVector2Array([p.call(0, -6), p.call(4, 6), p.call(0, 8), p.call(-4, 6)]), SKIN_SHADE)

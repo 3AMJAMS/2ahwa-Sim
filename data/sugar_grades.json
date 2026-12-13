@@ -1,0 +1,9 @@
+{
+  "sugar_grades": [
+    { "id": "sada", "name_key": "SUGAR_SADA" },
+    { "id": "riha", "name_key": "SUGAR_RIHA" },
+    { "id": "mazboot", "name_key": "SUGAR_MAZBOOT" },
+    { "id": "mano", "name_key": "SUGAR_MANO" },
+    { "id": "ziyada", "name_key": "SUGAR_ZIYADA" }
+  ]
+}

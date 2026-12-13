@@ -2,71 +2,104 @@
   "menu_items": [
     {
       "id": "tea_koshari",
-      "name_key": "PREP_TEA_KOSHARI",
+      "name_key": "DRINK_TEA_KOSHARI",
       "name_ar": "شاي كشري",
-      "station": "heat",
-      "ingredients": [
-        "tea"
-      ],
       "shout_keys": [
         "SHOUT_TEA_1",
         "SHOUT_TEA_2",
         "SHOUT_TEA_3"
       ],
-      "unlock_tier": 0,
-      "base_price_egp": 8,
-      "prep_time_sec": 12,
-      "difficulty": 1,
-      "sugar_grade": null,
+      "price_egp": 5,
+      "make": 1.0,
       "look": {
         "liquid": "#9c3d16",
         "foam": "#dcb88a",
-        "vessel": "glass",
-        "leaves": "#2e1b0e"
-      }
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "tea_fatla",
+      "name_key": "DRINK_TEA_FATLA",
+      "name_ar": "شاي فتلة",
+      "shout_keys": [
+        "SHOUT_FATLA_1",
+        "SHOUT_FATLA_2",
+        "SHOUT_FATLA_3"
+      ],
+      "price_egp": 5,
+      "make": 0.9,
+      "look": {
+        "liquid": "#a4441a",
+        "foam": "#dcb88a",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "tea_white",
+      "name_key": "DRINK_TEA_WHITE",
+      "name_ar": "شاي على مية بيضا",
+      "shout_keys": [
+        "SHOUT_WHITE_1",
+        "SHOUT_WHITE_2",
+        "SHOUT_WHITE_3"
+      ],
+      "price_egp": 6,
+      "make": 1.15,
+      "look": {
+        "liquid": "#8f3812",
+        "foam": "#dcb88a",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "mazboot",
+        "ziyada"
+      ]
     },
     {
       "id": "coffee_turkish",
-      "name_key": "PREP_COFFEE_TURKISH",
+      "name_key": "DRINK_COFFEE_TURKISH",
       "name_ar": "قهوة تركي",
-      "station": "heat",
-      "ingredients": [
-        "coffee"
-      ],
       "shout_keys": [
         "SHOUT_COFFEE_1",
         "SHOUT_COFFEE_2",
         "SHOUT_COFFEE_3"
       ],
-      "unlock_tier": 0,
-      "base_price_egp": 10,
-      "prep_time_sec": 10,
-      "difficulty": 2,
-      "sugar_grade": null,
+      "price_egp": 7,
+      "make": 1.2,
       "look": {
         "liquid": "#3a2014",
         "foam": "#a0724a",
         "vessel": "cup"
-      }
+      },
+      "sugar": [
+        "sada",
+        "riha",
+        "mazboot",
+        "mano",
+        "ziyada"
+      ]
     },
     {
       "id": "karkade_hot",
-      "name_key": "PREP_KARKADE_HOT",
+      "name_key": "DRINK_KARKADE_HOT",
       "name_ar": "كركديه سخن",
-      "station": "heat",
-      "ingredients": [
-        "karkade"
-      ],
       "shout_keys": [
         "SHOUT_KARKADE_HOT_1",
         "SHOUT_KARKADE_HOT_2",
         "SHOUT_KARKADE_HOT_3"
       ],
-      "unlock_tier": 0,
-      "base_price_egp": 8,
-      "prep_time_sec": 11,
-      "difficulty": 1,
-      "sugar_grade": null,
+      "price_egp": 5,
+      "make": 1.0,
       "look": {
         "liquid": "#8e1330",
         "foam": "#c9566e",
@@ -74,84 +107,149 @@
       }
     },
     {
-      "id": "karkade_cold",
-      "name_key": "PREP_KARKADE_COLD",
-      "name_ar": "كركديه ساقع",
-      "station": "heat",
-      "ingredients": [
-        "karkade"
+      "id": "tea_mint",
+      "name_key": "DRINK_TEA_MINT",
+      "name_ar": "شاي بالنعناع",
+      "shout_keys": [
+        "SHOUT_MINT_1",
+        "SHOUT_MINT_2",
+        "SHOUT_MINT_3"
       ],
-      "finish": {
-        "ice": 3
+      "price_egp": 6,
+      "make": 1.05,
+      "look": {
+        "liquid": "#94471a",
+        "foam": "#dcb88a",
+        "vessel": "glass"
       },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "tea_milk",
+      "name_key": "DRINK_TEA_MILK",
+      "name_ar": "شاي بلبن",
+      "shout_keys": [
+        "SHOUT_MILK_TEA_1",
+        "SHOUT_MILK_TEA_2",
+        "SHOUT_MILK_TEA_3"
+      ],
+      "price_egp": 7,
+      "make": 1.2,
+      "look": {
+        "liquid": "#c08a5a",
+        "foam": "#efe2cf",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "anise",
+      "name_key": "DRINK_ANISE",
+      "name_ar": "ينسون",
+      "shout_keys": [
+        "SHOUT_ANISE_1",
+        "SHOUT_ANISE_2",
+        "SHOUT_ANISE_3"
+      ],
+      "price_egp": 5,
+      "make": 1.0,
+      "look": {
+        "liquid": "#c49a52",
+        "foam": "#e6d3a0",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "name_key": "DRINK_CINNAMON",
+      "name_ar": "قرفة",
+      "shout_keys": [
+        "SHOUT_CINNAMON_1",
+        "SHOUT_CINNAMON_2",
+        "SHOUT_CINNAMON_3"
+      ],
+      "price_egp": 5,
+      "make": 1.0,
+      "look": {
+        "liquid": "#8e4a22",
+        "foam": "#c98e5e",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "cinnamon_milk",
+      "name_key": "DRINK_CINNAMON_MILK",
+      "name_ar": "قرفة باللبن",
+      "shout_keys": [
+        "SHOUT_CINNAMON_MILK_1",
+        "SHOUT_CINNAMON_MILK_2",
+        "SHOUT_CINNAMON_MILK_3"
+      ],
+      "price_egp": 7,
+      "make": 1.2,
+      "look": {
+        "liquid": "#cfa27a",
+        "foam": "#f0e4d2",
+        "vessel": "glass"
+      },
+      "sugar": [
+        "sada",
+        "mazboot",
+        "ziyada"
+      ]
+    },
+    {
+      "id": "karkade_cold",
+      "name_key": "DRINK_KARKADE_COLD",
+      "name_ar": "كركديه ساقع",
       "shout_keys": [
         "SHOUT_KARKADE_COLD_1",
         "SHOUT_KARKADE_COLD_2",
         "SHOUT_KARKADE_COLD_3"
       ],
-      "unlock_tier": 0,
-      "base_price_egp": 12,
-      "prep_time_sec": 11,
-      "difficulty": 1,
-      "sugar_grade": null,
+      "price_egp": 7,
+      "make": 1.1,
       "look": {
         "liquid": "#a3183a",
         "foam": "#c9566e",
-        "vessel": "glass"
+        "vessel": "glass",
+        "ice": true
       }
     },
     {
       "id": "iced_tea",
-      "name_key": "PREP_ICED_TEA",
+      "name_key": "DRINK_ICED_TEA",
       "name_ar": "شاي ساقع",
-      "station": "heat",
-      "ingredients": [
-        "tea"
-      ],
-      "finish": {
-        "ice": 3
-      },
       "shout_keys": [
         "SHOUT_ICED_TEA_1",
         "SHOUT_ICED_TEA_2",
         "SHOUT_ICED_TEA_3"
       ],
-      "unlock_tier": 0,
-      "base_price_egp": 10,
-      "prep_time_sec": 11,
-      "difficulty": 1,
-      "sugar_grade": null,
+      "price_egp": 6,
+      "make": 1.1,
       "look": {
         "liquid": "#b5651d",
         "foam": "#d9a066",
-        "vessel": "glass"
-      }
-    },
-    {
-      "id": "mango_juice",
-      "name_key": "PREP_MANGO",
-      "name_ar": "عصير مانجا",
-      "station": "blend",
-      "ingredients": [
-        "mango"
-      ],
-      "finish": {
-        "ice": 3
-      },
-      "shout_keys": [
-        "SHOUT_MANGO_1",
-        "SHOUT_MANGO_2",
-        "SHOUT_MANGO_3"
-      ],
-      "unlock_tier": 2,
-      "base_price_egp": 15,
-      "prep_time_sec": 11,
-      "difficulty": 2,
-      "sugar_grade": null,
-      "look": {
-        "liquid": "#f2a324",
-        "bits": "#f7c64f",
-        "ice": false
+        "vessel": "glass",
+        "ice": true
       }
     }
   ]

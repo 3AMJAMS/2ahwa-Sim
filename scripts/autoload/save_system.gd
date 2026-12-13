@@ -45,6 +45,10 @@ func load_save() -> SaveData:
 func migrate_old_save(data: SaveData) -> SaveData:
 	while data.save_version < SaveData.CURRENT_VERSION:
 		match data.save_version:
+			1:
+				# The tycoon loop: upgrade_levels and spots_owned start empty
+				# (their defaults); the old trunk-scene fields stay unread.
+				pass
 			_:
 				pass
 		data.save_version += 1

@@ -1,0 +1,14 @@
+{
+  "_note": "Parked: drinks for later. Same format as data/menu_items.json, so adding one back is a copy into that file (drop _note). Mango comes with the first fruit drinks.",
+  "menu_items": [
+    {
+      "id": "mango_juice",
+      "name_key": "DRINK_MANGO",
+      "name_ar": "عصير مانجا",
+      "shout_keys": ["SHOUT_MANGO_1", "SHOUT_MANGO_2", "SHOUT_MANGO_3"],
+      "price_egp": 10,
+      "make": 1.3,
+      "look": { "liquid": "#f2a324", "foam": "#f7c64f", "vessel": "glass", "ice": true }
+    }
+  ]
+}
