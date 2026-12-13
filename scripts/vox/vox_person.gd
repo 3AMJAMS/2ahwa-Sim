@@ -177,6 +177,11 @@ func idle(delta: float, urgency := 0.0) -> void:
 		"sip":
 			ar = Vector2(-1.75, 0.3)
 			nod = -0.2
+		"brew":
+			# At FIFI's trunk: one hand on the كنكة, the other stirring.
+			al = Vector2(-1.05 + sin(_t * 3.0) * 0.12, -0.25)
+			ar = Vector2(-1.3 + sin(_t * 9.0) * 0.18, 0.3 + cos(_t * 9.0) * 0.12)
+			nod = 0.35
 	var e := minf(1.0, delta * 6.0)
 	if arms.size() == 2:
 		arms[0].rotation.x = lerpf(arms[0].rotation.x, al.x, e)
@@ -430,6 +435,14 @@ static func sayed_look() -> Dictionary:
 	return {"seed": 127, "skin": Color("b97a52"), "hc": Color("1d1612"), "top": "shirt", "cloth": Color("2f5f8a"),
 		"pattern": "check", "bottom": "trousers", "pants": Color("3a3a40"), "shoe": "sandals", "hair": "short",
 		"moustache": true, "beard": "stubble", "extra": ["towel", "tea"], "mood": 0.4}
+
+
+## Sayed's helper (صبي القهوة): a young lad in a t-shirt and jeans with the
+## قهوجي's towel over his shoulder.
+static func helper_look() -> Dictionary:
+	return {"seed": 412, "skin": Color("c68c62"), "hc": Color("231a14"), "height": 0.96, "slim": true, "top": "tshirt",
+		"cloth": Color("c8322b"), "bottom": "jeans", "pants": Color("355a8a"), "shoe": "sneakers", "hair": "spiky",
+		"extra": ["towel"], "mood": 0.6}
 
 #endregion
 

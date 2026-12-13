@@ -1,48 +1,58 @@
 extends Node
-## Read-only game content loaded from data/*.json (menu, equipment, venues,
-## sugar grades). Designers edit the JSON; scripts look things up here by id.
-## Only what the current phase uses is in data/; content for later phases is
-## parked in later/data/ (see later/README.md).
+## Read-only game content loaded from data/*.json (the menu, the upgrades
+## and the helper, the new spots, sugar grades). Designers edit the JSON;
+## scripts look things up here by id.
 
 const MENU_PATH := "res://data/menu_items.json"
-const EQUIPMENT_PATH := "res://data/equipment.json"
-const VENUES_PATH := "res://data/venues.json"
-const PREP_ITEMS_PATH := "res://data/prep_items.json"
+const UPGRADES_PATH := "res://data/upgrades.json"
+const SPOTS_PATH := "res://data/spots.json"
+const SUGAR_PATH := "res://data/sugar_grades.json"
 const LOCALE := "ar_EG"
+## Seconds a drink takes at the start, before the burner upgrade and the
+## drink's own "make" factor.
+const BASE_MAKE_SEC := 4.0
 
 var menu_items: Dictionary = {}   # id -> item dict
-var equipment: Dictionary = {}    # id -> equipment dict
-var venues: Array = []            # index == venue tier id
-## Sugar grades from least to most sweet: [{id, name_key}]. Each drink lists
-## the grades it can be ordered with and how many spoons each takes.
+## Upgrades in shop order: [{id, name_key, desc_key, effect, step, costs, ...}].
+var upgrades: Array = []
+## Spots to expand to, in the order they open: [{id, name_key, cost, income_per_hour}].
+var spots: Array = []
+## Sugar grades from least to most sweet: [{id, name_key}].
 var sugar_grades: Array = []
 
 
 func _ready() -> void:
 	# Arabic is the base language; force it so devices set to English still
-	# show the game in Ammiya. The English toggle arrives in Phase F.
+	# show the game in Ammiya. The English toggle comes later.
 	TranslationServer.set_locale(LOCALE)
 	for item in _load_list(MENU_PATH, "menu_items"):
 		menu_items[item.id] = item
-	for eq in _load_list(EQUIPMENT_PATH, "equipment"):
-		equipment[eq.id] = eq
-	venues = _load_list(VENUES_PATH, "venues")
-	sugar_grades = _load_list(PREP_ITEMS_PATH, "sugar_grades")
+	upgrades = _load_list(UPGRADES_PATH, "upgrades")
+	spots = _load_list(SPOTS_PATH, "spots")
+	sugar_grades = _load_list(SUGAR_PATH, "sugar_grades")
 
 
 func get_menu_item(id: String) -> Dictionary:
 	return menu_items.get(id, {})
 
 
-## Random orderable item: unlocked at the current venue tier, with its station
-## slot owned. Avoids repeating avoid_id when there's anything else to pick.
+func get_upgrade(id: String) -> Dictionary:
+	for u in upgrades:
+		if u.id == id:
+			return u
+	return {}
+
+
+func get_spot(id: String) -> Dictionary:
+	for s in spots:
+		if s.id == id:
+			return s
+	return {}
+
+
+## A random drink from the menu, not repeating avoid_id when there's a choice.
 func pick_order(rng: RandomNumberGenerator, avoid_id := "") -> String:
-	var pool: Array[String] = []
-	for id in menu_items:
-		var item: Dictionary = menu_items[id]
-		if int(item.get("unlock_tier", 0)) <= Economy.current_venue_tier \
-				and Economy.owns_slot(item.get("station", "")):
-			pool.append(id)
+	var pool: Array = menu_items.keys()
 	if pool.size() > 1:
 		pool.erase(avoid_id)
 	return pool[rng.randi() % pool.size()] if not pool.is_empty() else ""
@@ -50,11 +60,8 @@ func pick_order(rng: RandomNumberGenerator, avoid_id := "") -> String:
 
 ## A random sugar grade the drink can be ordered with ("" if it has none).
 func pick_sugar(item_id: String, rng: RandomNumberGenerator) -> String:
-	var grades: Dictionary = get_menu_item(item_id).get("sugar", {})
-	if grades.is_empty():
-		return ""
-	var keys := grades.keys()
-	return keys[rng.randi() % keys.size()]
+	var grades: Array = get_menu_item(item_id).get("sugar", [])
+	return grades[rng.randi() % grades.size()] if not grades.is_empty() else ""
 
 
 func sugar_name(grade: String) -> String:
@@ -64,47 +71,20 @@ func sugar_name(grade: String) -> String:
 	return ""
 
 
-## Taps of the sugar spoon a grade takes for this drink (a tap is half a
-## spoon where the drink's "sugar_unit" is "half", as for Turkish coffee).
-func sugar_taps(item_id: String, grade: String) -> int:
-	return int(get_menu_item(item_id).get("sugar", {}).get(grade, 0))
+## The drink's name with its sugar grade ("شاي كشري مظبوط").
+func order_name(item_id: String, sugar := "") -> String:
+	var text := tr(get_menu_item(item_id).get("name_key", item_id))
+	return text if sugar.is_empty() else "%s %s" % [text, sugar_name(sugar)]
 
 
-## "مظبوط = معلقتين" style reminder of what a grade means for this drink.
-func sugar_hint(item_id: String, grade: String) -> String:
-	var taps := sugar_taps(item_id, grade)
-	var half: bool = get_menu_item(item_id).get("sugar_unit", "") == "half"
-	var spoons := taps * 0.5 if half else float(taps)
-	var amount := tr("SUGAR_NONE")
-	if spoons > 0.0:
-		var whole := int(spoons)
-		var text := ""
-		if whole == 1:
-			text = tr("SUGAR_ONE_SPOON")
-		elif whole == 2:
-			text = tr("SUGAR_TWO_SPOONS")
-		elif whole > 2:
-			text = tr("SUGAR_N_SPOONS").format({"n": ar_digits(whole)})
-		if spoons - whole > 0.0:
-			text = tr("SUGAR_HALF_SPOON") if whole == 0 else tr("SUGAR_AND_HALF").format({"spoons": text})
-		amount = text
-	return "%s = %s" % [sugar_name(grade), amount]
+## Seconds this drink takes before the helper's own speed.
+func make_seconds(item_id: String) -> float:
+	return BASE_MAKE_SEC * float(get_menu_item(item_id).get("make", 1.0)) * Economy.make_time_factor()
 
 
-func get_equipment(id: String) -> Dictionary:
-	return equipment.get(id, {})
-
-
-func get_venue(tier: int) -> Dictionary:
-	if tier >= 0 and tier < venues.size():
-		return venues[tier]
-	return {}
-
-
-func price_for(item_id: String, venue_tier: int) -> float:
-	var item := get_menu_item(item_id)
-	var venue := get_venue(venue_tier)
-	return float(item.get("base_price_egp", 0)) * float(venue.get("price_multiplier", 1.0))
+## What the customer pays, before the speed bonus.
+func price_for(item_id: String) -> float:
+	return float(get_menu_item(item_id).get("price_egp", 0)) * Economy.earnings_factor()
 
 
 ## Formats an integer with Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩).

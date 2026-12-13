@@ -1,0 +1,9 @@
+{
+  "spots": [
+    { "id": "wahsh", "name_key": "SPOT_WAHSH", "desc_key": "SPOT_WAHSH_DESC", "cost": 1500, "income_per_hour": 15 },
+    { "id": "baladi", "name_key": "SPOT_BALADI", "desc_key": "SPOT_BALADI_DESC", "cost": 5000, "income_per_hour": 50 },
+    { "id": "baladi_busy", "name_key": "SPOT_BALADI_BUSY", "desc_key": "SPOT_BALADI_BUSY_DESC", "cost": 15000, "income_per_hour": 150 },
+    { "id": "historic", "name_key": "SPOT_HISTORIC", "desc_key": "SPOT_HISTORIC_DESC", "cost": 45000, "income_per_hour": 450 },
+    { "id": "modern", "name_key": "SPOT_MODERN", "desc_key": "SPOT_MODERN_DESC", "cost": 120000, "income_per_hour": 1200 }
+  ]
+}

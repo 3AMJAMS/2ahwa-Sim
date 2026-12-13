@@ -1,0 +1,11 @@
+{
+  "upgrades": [
+    { "id": "burner", "name_key": "UP_BURNER", "desc_key": "UP_BURNER_DESC", "effect": "speed", "step": 0.15, "costs": [60, 140, 300, 600, 1100] },
+    { "id": "tea", "name_key": "UP_TEA", "desc_key": "UP_TEA_DESC", "effect": "earnings", "step": 0.2, "costs": [90, 200, 420, 800, 1500] },
+    { "id": "sign", "name_key": "UP_SIGN", "desc_key": "UP_SIGN_DESC", "effect": "arrivals", "step": 0.15, "costs": [120, 280, 560] },
+    { "id": "chairs", "name_key": "UP_CHAIRS", "desc_key": "UP_CHAIRS_DESC", "effect": "patience", "step": 0.3, "costs": [150, 330, 650] },
+    { "id": "lights", "name_key": "UP_LIGHTS", "desc_key": "UP_LIGHTS_DESC", "effect": "night", "step": 0.25, "costs": [200, 450, 900] },
+    { "id": "helper", "name_key": "UP_HELPER", "desc_key": "UP_HELPER_DESC", "effect": "helper", "costs": [250, 450, 800, 1400],
+      "reaction_sec": [3.0, 2.0, 1.2, 0.6], "speed": [1.0, 0.95, 0.9, 0.8] }
+  ]
+}

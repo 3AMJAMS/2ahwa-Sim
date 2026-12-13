@@ -1,9 +1,10 @@
 extends Node3D
 ## The street view: FIFI parked at the kerb of a four-lane Cairo road, in
 ## blocks, seen from above in isometric. Owns the camera, the day/night
-## light, the traffic, the customers, Sayed and the cat, and the overlay the
-## HUD labels, speech bubbles and patience bars sit on. Emits trunk_tapped
-## when the player taps the trunk; customers report their own taps.
+## light, the traffic, the customers, Sayed, his helper and the cat, what the
+## upgrades add round the pitch, and the overlay the HUD labels, speech
+## bubbles, patience bars and the making ring sit on. Emits trunk_tapped when
+## the player taps the trunk; customers report their own taps.
 
 signal trunk_tapped
 ## Five quick taps on the day/clock/money line: the hidden "start over".
@@ -11,11 +12,12 @@ signal reset_requested
 ## Holding the day/clock/money line for a second: show or hide the FPS meter.
 signal fps_toggle_requested
 
-## Screen pixels per metre (the old 2D street's scale: a tile is 128 px wide).
-const PX_PER_M := 150.85
-## The ground point at the centre of the screen: the street sits a little
-## left of centre so FIFI and the customers behind her all fit on a phone.
-const CAM_TARGET := Vector3(0.8, 0.0, -0.8)
+## Screen pixels per metre: close enough that FIFI, Sayed and what the
+## upgrades add read clearly, with the road and the far shops behind.
+const PX_PER_M := 175.0
+## The ground point at the centre of the screen: FIFI's tail, the pavement
+## where customers stand and the seating all fit on a phone.
+const CAM_TARGET := Vector3(1.6, 0.0, 0.4)
 ## FIFI's spot in the kerb lane, and where Sayed's chair stands.
 const FIFI_TILE := Vector2(0.94, 0.94)
 const CHAIR_AT := Vector3(1.05, Street3D.KERB_H, 2.55)
@@ -31,12 +33,17 @@ var street := Street3D.new()
 var fifi := Fifi3D.new()
 ## Customers walking up to the trunk; main.gd drives the orders.
 var queue := CustomerQueue.new()
-## FIFI's tail up close, where drinks are made (shown while prepping).
-var prep_rig := PrepRig.new()
-var prepping := false
+## Who makes the drinks at the trunk (Sayed, or the helper once hired).
+var crew := StandCrew.new()
+## True while there's an order nobody's making: the trunk pulses.
+var invite := false
 
 var _traffic := Traffic.new()
 var _furniture := SidewalkFurniture.new()
+var _decor := StandDecor.new()
+## The ring over the trunk that fills while a drink is made.
+var _ring := Control.new()
+var _ring_k := -1.0
 var _cat := StreetCat.new()
 var _daylight := DayLight3D.new()
 var _pulse_t := 0.0
@@ -55,11 +62,18 @@ func _ready() -> void:
 	_cat.position = fifi.roof_spot()
 	_cat.rotation_degrees.y = -70
 	fifi.add_child(_cat)
-	prep_rig.visible = false
-	fifi.add_child(prep_rig)
+	fifi.brewing = false
 	_furniture.position = CHAIR_AT
 	_furniture.rotation_degrees.y = 40
 	add_child(_furniture)
+	crew.fifi = fifi
+	crew.sitting_sayed = _furniture.sayed
+	add_child(crew)
+	crew.set_helper(Economy.level("helper"))
+	Economy.upgraded.connect(func(id: String, lv: int) -> void:
+		if id == "helper":
+			crew.set_helper(lv))
+	add_child(_decor)
 	add_child(_traffic)
 	queue.traffic = _traffic
 	queue.host = self
@@ -103,7 +117,12 @@ func _build_overlay() -> void:
 	hint_label.offset_bottom = 680
 	hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_label.add_theme_color_override("font_color", Color(1, 0.784, 0.38))
-	hint_label.text = tr("UI_TAP_TRUNK")
+	hint_label.text = tr("UI_WAITING_CUSTOMERS")
+	_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ring.size = Vector2(120, 120)
+	_ring.visible = false
+	_ring.draw.connect(_draw_ring)
+	ui.add_child(_ring)
 	wallet_label.offset_left = -480
 	wallet_label.offset_right = 480
 	wallet_label.offset_top = -820
@@ -118,7 +137,10 @@ func _process(delta: float) -> void:
 	if _wallet_hold_at >= 0 and Time.get_ticks_msec() - _wallet_hold_at > 900:
 		_wallet_hold_at = -1
 		fps_toggle_requested.emit()
-	fifi.trunk_glow = (0.3 + 0.7 * (sin(_pulse_t * 3.0) * 0.5 + 0.5)) if interactive and visible else 0.0
+	fifi.trunk_glow = (0.3 + 0.7 * (sin(_pulse_t * 3.0) * 0.5 + 0.5)) if invite and interactive and visible else 0.0
+	if _ring.visible:
+		_ring.position = screen_point(trunk_mouth() + Vector3(0.3, 1.5, 0.3)) - _ring.size * 0.5
+		_ring.queue_redraw()
 
 
 ## World point to overlay (logical screen) coordinates.
@@ -160,34 +182,29 @@ func set_interactive(value: bool) -> void:
 
 
 func _on_visibility_changed() -> void:
-	overlay.visible = visible and not prepping
-	if visible and not prepping:
+	overlay.visible = visible
+	if visible:
 		camera.make_current()
 		_daylight.apply()
 
 
-## Behind FIFI to make a drink: the camera moves to the trunk, the detailed
-## tail takes over, and the street's overlay and Sayed (he's working) hide.
-func enter_prep() -> void:
-	prepping = true
-	set_interactive(false)
-	overlay.visible = false
-	_furniture.sayed.visible = false
-	street.lamps_lit = false
-	_daylight.prep = true
-	fifi.set_prep(true, prep_rig)
-	prep_rig.camera.make_current()
+## Makes a drink at the trunk in `secs`, with the ring over it filling up.
+func make_drink(secs: float) -> void:
+	_ring_k = 0.0
+	_ring.visible = true
+	var t := create_tween()
+	t.tween_property(self, "_ring_k", 1.0, secs)
+	await crew.make(secs)
+	_ring.visible = false
+	_ring_k = -1.0
 
 
-func exit_prep() -> void:
-	prepping = false
-	fifi.set_prep(false, prep_rig)
-	street.lamps_lit = true
-	_daylight.prep = false
-	_furniture.sayed.visible = true
-	overlay.visible = visible
-	camera.make_current()
-	_daylight.apply()
+func _draw_ring() -> void:
+	var c := _ring.size * 0.5
+	_ring.draw_circle(c, 46.0, Color(0.1, 0.06, 0.03, 0.75))
+	_ring.draw_arc(c, 36.0, 0.0, TAU, 40, Color(1, 1, 1, 0.18), 10.0, true)
+	if _ring_k > 0.0:
+		_ring.draw_arc(c, 36.0, -PI * 0.5, -PI * 0.5 + TAU * _ring_k, 40, Color(1.0, 0.78, 0.3), 10.0, true)
 
 
 func _recenter() -> void:
@@ -200,8 +217,8 @@ func _relight() -> void:
 	var dark := DayClock.darkness()
 	street.set_time(dark)
 	fifi.set_time(dark)
+	_decor.set_time(dark)
 	Vox.set_glow("glow/head", lerpf(0.0, 2.2, dark))
-	Vox.set_glow("glow/flame", 2.5)
 	_update_wallet()
 
 
@@ -233,7 +250,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		trunk_tapped.emit()
 		return
 	var sayed := AABB(_furniture.sayed.global_position + Vector3(-0.4, 0.0, -0.4), Vector3(0.8, 1.35, 0.8))
-	if sayed.intersects_ray(from, dir) != null:
+	if _furniture.sayed.visible and sayed.intersects_ray(from, dir) != null:
 		get_viewport().set_input_as_handled()
 		_furniture.sayed.cheers()
 		_say(tr("SAYED_LINE_%d" % (randi() % 6 + 1)), sayed_head() + Vector3(0, 0.35, 0))

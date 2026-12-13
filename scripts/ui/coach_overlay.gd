@@ -206,7 +206,7 @@ func _draw_ring() -> void:
 	if not _hole.has_area():
 		return
 	for ring in [[0.0, 26.0, 5.0, 1.0], [9.0, 32.0, 3.0, 0.35]]:
-		var pts := PrepIcons._rrect(_hole.grow(ring[0]), ring[1])
+		var pts := Shapes.rrect(_hole.grow(ring[0]), ring[1])
 		pts.append(pts[0])
 		_ring.draw_polyline(pts, Color(1.0, 0.82, 0.4, ring[3]), ring[2], true)
 

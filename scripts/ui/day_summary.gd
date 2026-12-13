@@ -90,7 +90,7 @@ func _process(delta: float) -> void:
 
 func _card_rect() -> Rect2:
 	var w := minf(size.x - 120.0, 780.0)
-	var h := 720.0
+	var h := 720.0 + (64.0 if int(_stats.get("spots", 0)) > 0 else 0.0)
 	var y := size.y * 0.3 + (1.0 - _card_in) * size.y * 0.6
 	return Rect2((size.x - w) * 0.5, y, w, h)
 
@@ -196,6 +196,10 @@ func _draw_card() -> void:
 	_row(x0, width, y, tr("UI_SUMMARY_SERVED"), GameData.ar_digits(served), INK)
 	y += 64.0
 	_row(x0, width, y, tr("UI_SUMMARY_LOST"), GameData.ar_digits(failed), INK_SOFT)
+	var spots := roundi(float(_stats.get("spots", 0)) * _count)
+	if int(_stats.get("spots", 0)) > 0:
+		y += 64.0
+		_row(x0, width, y, tr("UI_SUMMARY_SPOTS"), "%s %s" % [GameData.ar_digits(spots), tr("UI_CURRENCY")], INK_SOFT)
 	y += 40.0
 	_dots(x0, width, y)
 	y += 80.0
@@ -213,10 +217,10 @@ func _draw_card() -> void:
 		var k := lerpf(1.8, 1.0, _stamp)
 		draw_set_transform(c, -0.25, Vector2(k, k))
 		var col := Color(STAMP, 0.85 * _stamp)
-		var box := PrepIcons._rrect(Rect2(-110, -48, 220, 96), 14)
+		var box := Shapes.rrect(Rect2(-110, -48, 220, 96), 14)
 		box.append(box[0])
 		draw_polyline(box, col, 6.0, true)
-		var inner := PrepIcons._rrect(Rect2(-98, -36, 196, 72), 10)
+		var inner := Shapes.rrect(Rect2(-98, -36, 196, 72), 10)
 		inner.append(inner[0])
 		draw_polyline(inner, col, 2.0, true)
 		draw_string(_font, Vector2(-110, 18), tr("UI_SUMMARY_STAMP"), HORIZONTAL_ALIGNMENT_CENTER, 220, 52, col)

@@ -1,9 +1,11 @@
 class_name FpsMeter
 extends CanvasLayer
 ## A small frame-rate readout in the corner for testing on phones: frames
-## per second and the 3D draw calls. Shown or hidden by holding the
-## day/clock/money line for a second; the choice is kept in the save.
+## per second, the 3D draw calls and the resolution step the FrameGovernor
+## picked. Shown or hidden by holding the day/clock/money line for a second;
+## the choice is kept in the save.
 
+var governor: FrameGovernor
 var _label := Label.new()
 var _t := 0.0
 
@@ -34,5 +36,6 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	var vp := get_viewport()
-	_label.text = "FPS %d  ·  %d draws" % [Engine.get_frames_per_second(),
-		vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)]
+	_label.text = "FPS %d  ·  %d draws  ·  3D %s" % [Engine.get_frames_per_second(),
+		vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME),
+		governor.describe() if governor else ""]

@@ -58,13 +58,6 @@ const SHOP_NAMES := ["بقالة الأمل", "صيدلية الشفا", "عصي
 const WALLS := ["e8d8b8", "d8c4a0", "c9b08a", "e0cfc0", "b8a898", "d8b8a8", "a8b0b8", "c8a888", "d0c0a0", "b89a7a"]
 const SIGN_COLORS := ["c8322b", "2a6ab0", "3b8a5a", "e0a030", "7a3a8a", "1c1c24", "e07a2a"]
 
-## While a drink is made the lamps' real light would only fall on FIFI's
-## trunk (most of the screen there), which the work bulb already lights.
-var lamps_lit := true:
-	set(on):
-		lamps_lit = on
-		for light in _lamp_lights:
-			light.visible = on and light.light_energy > 0.2
 var _lamp_lights: Array[SpotLight3D] = []
 var _pool_mat := Street3D.pool_material()
 var _rng := RandomNumberGenerator.new()
@@ -113,7 +106,7 @@ func set_time(darkness: float) -> void:
 	_pool_mat.albedo_color = Color(SODIUM * (1.15 * darkness), 1.0)
 	for light in _lamp_lights:
 		light.light_energy = 12.0 * darkness
-		light.visible = darkness > 0.02 and lamps_lit
+		light.visible = darkness > 0.02
 
 
 #region Road

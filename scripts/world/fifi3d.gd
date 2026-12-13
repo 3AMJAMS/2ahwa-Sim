@@ -37,6 +37,8 @@ const HINGE := Vector2(1.42, 1.45)
 ## Closed, the hatch comes down to here (x, y), just over the sill.
 const HATCH_FOOT := Vector2(1.8, 0.7)
 const HATCH_OPEN_DEG := 112.0
+## Top of the كنكة on the gas ring in the trunk, where the steam rises.
+const KANAKA_TOP := Vector3(1.42, FLOOR_Y + 0.72, 0.3)
 ## FIFI's number plate: the letters spaced apart like a real Egyptian plate
 ## (doubled spaces, as the font's spaces are narrow).
 const PLATE_TEXT := "ش  ا  ي    ١٢٧"
@@ -50,15 +52,21 @@ var trunk_glow := 0.0:
 			_tap_ring.visible = value > 0.01
 var darkness := 0.0
 
+## A drink is on the gas: steam off the كنكة and a livelier flame.
+var brewing := false:
+	set(on):
+		brewing = on
+		_steam.emitting = on
+		Vox.set_glow("glow/flame", 4.0 if on else 1.6)
+
 var _t := 0.0
 var _tap_ring: MeshInstance3D
-var _street_parts: Array[Node3D] = []
+var _steam := CPUParticles3D.new()
 var _bulb_light: OmniLight3D
 ## The LEDs' pink spill on the road behind her, painted on (a real light
 ## there costs a pass over the whole road).
 var _led_pool := MeshInstance3D.new()
 var _led_mat := Street3D.pool_material()
-var _prepping := false
 
 
 func _ready() -> void:
@@ -70,23 +78,46 @@ func _ready() -> void:
 	_front(v)
 	_side_details(v)
 	_ice_box(v)
-	v.into(self, "Body")
-	# What the detailed prep rig takes over while a drink is made: the rear
-	# lamps and bumper, the kit in the trunk, the hatch, the LEDs.
 	_rear(v)
-	_street_parts.append(v.into(self, "Rear"))
 	_trunk(v)
-	_street_parts.append(v.into(self, "Kit"))
 	var hatch := Node3D.new()
 	hatch.name = "Hatch"
 	hatch.position = Vector3(HINGE.x, HINGE.y, 0)
 	hatch.rotation_degrees.z = HATCH_OPEN_DEG
 	add_child(hatch)
-	_street_parts.append(hatch)
+	_leds(v, hatch)
+	# One mesh for the car, the kit and the LEDs: a draw call per material.
+	v.into(self, "Body")
 	_hatch(v)
 	v.into(hatch, "HatchMesh")
-	_leds(v, hatch)
-	_street_parts.append(v.into(self, "Leds"))
+	_steam.position = KANAKA_TOP
+	_steam.emitting = false
+	_steam.amount = 14
+	_steam.lifetime = 1.6
+	_steam.direction = Vector3.UP
+	_steam.spread = 12.0
+	_steam.gravity = Vector3(0.15, 0.25, 0)
+	_steam.initial_velocity_min = 0.25
+	_steam.initial_velocity_max = 0.4
+	_steam.scale_amount_min = 0.6
+	_steam.scale_amount_max = 1.4
+	var puff := SphereMesh.new()
+	puff.radius = 0.05
+	puff.height = 0.1
+	puff.radial_segments = 6
+	puff.rings = 3
+	var puff_mat := StandardMaterial3D.new()
+	puff_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	puff_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	puff_mat.albedo_color = Color(1, 1, 1, 0.35)
+	puff.material = puff_mat
+	_steam.mesh = puff
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.8))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	_steam.color_ramp = fade
+	_steam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_steam)
 	_tap_frame(v)
 	_tap_ring = v.into(self, "TapGlow")
 	_tap_ring.visible = false
@@ -102,14 +133,12 @@ func _ready() -> void:
 	plate.position = Vector3(LENGTH * 0.5 + 0.035, 0.34, 0)
 	plate.rotation_degrees.y = 90
 	add_child(plate)
-	_street_parts.append(plate)
 	_bulb_light = OmniLight3D.new()
 	_bulb_light.position = Vector3(1.3, 1.15, 0)
 	_bulb_light.light_color = Color("ffd9a0")
 	_bulb_light.omni_range = 2.6
 	_bulb_light.light_cull_mask = Street3D.LIT_MASK
 	add_child(_bulb_light)
-	_street_parts.append(_bulb_light)
 	# Built in street space (she's parked square to the road).
 	_led_pool.top_level = true
 	_led_pool.mesh = Street3D.pool_mesh(Vector2(position.x + LENGTH * 0.5 + 0.6, position.z), 1.5, 0.9)
@@ -125,8 +154,7 @@ func set_time(dark: float) -> void:
 	Vox.set_glow("glow/tail", lerpf(0.0, 1.4, dark))
 	_bulb_light.light_energy = lerpf(0.3, 1.6, dark)
 	_led_mat.albedo_color = Color(Color(1.0, 0.45, 0.8) * (0.45 * dark), 1.0)
-	# In the prep view it would sit under the bumper and tint the shot pink.
-	_led_pool.visible = dark > 0.02 and not _prepping
+	_led_pool.visible = dark > 0.02
 
 
 func _process(delta: float) -> void:
@@ -135,17 +163,6 @@ func _process(delta: float) -> void:
 	for g in LED_COLORS.size():
 		var breath := 0.5 + 0.5 * sin(_t * 1.4 - g * TAU / LED_COLORS.size())
 		Vox.set_glow("glow/led%d" % g, (0.35 + 0.65 * breath * breath) * lit)
-
-
-## While a drink is made the detailed rig stands in for the tail and the
-## trunk; `rig` is shown and the street versions hidden.
-func set_prep(on: bool, rig: Node3D) -> void:
-	_prepping = on
-	set_time(darkness)
-	for n in _street_parts:
-		n.visible = not on
-	if rig:
-		rig.visible = on
 
 
 ## Where drinks leave the trunk for the customer (local space).
@@ -341,7 +358,7 @@ func _side_details(v: Vox) -> void:
 	v.pop()
 	v.box(Vector3(-1.35, 0.66, z), Vector3(-1.28, 0.69, z + 0.012), TAIL_AMBER)
 	# The Fiat script badge on the front wing. (Stickers and charms come back as
-	# Phase B purchases.)
+	# decoration upgrades.)
 	v.box(Vector3(-1.05, 0.62, z), Vector3(-0.8, 0.66, z + 0.004), Color("f1ede4"))
 	for zz in [HALF_W, -HALF_W]:
 		var s := signf(zz)

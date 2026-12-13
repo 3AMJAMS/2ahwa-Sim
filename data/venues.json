@@ -1,5 +1,0 @@
-{
-  "venues": [
-    { "id": 0, "name_ar": "عربية فيفي", "vehicle_id": "fifi", "price_multiplier": 0.6, "seating": false }
-  ]
-}

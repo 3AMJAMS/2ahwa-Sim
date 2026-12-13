@@ -1,16 +1,15 @@
 # PARKED — not compiled (later/ has a .gdignore). Cut from scripts/world/fifi3d.gd (as of
-# commit 0906979): bits of FIFI's street-view model (the far, low-detail version; the prep
-# view's close-up kit is PrepRig/Stove3D) that belong to later phases.
+# commit 0906979): bits of FIFI's model that belong to later upgrades.
 #
-#   1. The blender in the trunk kit → Phase E (blender + juice tiers).
-#   2. The fruit heaped on Sayed's ice box on the pavement → Phase D (the first fruit drinks
-#      use "fruit from Sayed's ice box"). The ice box itself stays.
+#   1. The blender in the trunk kit → when juices come in (an upgrade that adds them).
+#   2. The fruit heaped on Sayed's ice box on the pavement → with the first fruit drinks.
+#      The ice box itself stays.
 #   3. The string of prayer beads and the hand-of-Fatima charm hanging off the trunk's roof
-#      → Phase B (decorations come back as upgrade-shop purchases).
+#      → a decoration upgrade.
 #
 # To restore: paste each block back where it says, in car-local space (FIFI faces -x, the
-# trunk is at +x, her left side +z). They are baked into the "Kit" / "Body" meshes with the
-# rest, so they cost no extra draw calls; gate 3 (and later 2) on Economy.owns(...).
+# trunk is at +x, her left side +z). They bake into the "Body" mesh with the rest, so they
+# cost no extra draw calls; gate them on Economy.level(...).
 
 # --- Header doc comment (old wording) -----------------------------------------------------------
 ## with her hatch up so the day's kit shows in the trunk (gas ring and

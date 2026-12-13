@@ -2,13 +2,10 @@ extends Node
 ## TutorialManager: Sayed's diegetic walkthroughs, each played once and then
 ## remembered in SaveData.tutorials_seen (see technical-blueprint §8).
 ##   ui_intro     — first launch, on the street: day/clock/wallet, going home,
-##                  tapping FIFI's trunk.
-##   first_quickbar — first order: reading it, the quick bar of ingredients.
-##   hot_station  — first time on the stove: when to take it off the fire.
-##   first_tips   — first drink served: where the tips go.
-## (Plus one per new kind of recipe step — first_sugar, first_leaves, ... —
-## played by PrepStation, and first_serve on the street.) Each station a
-## later phase brings adds its own the same way.
+##                  then the first customer (tap them and Sayed makes it).
+##   first_tips   — first drink sold: where the money goes.
+##   shop_intro   — right after it: the shop (shown once to older saves too).
+## (first_serve keeps the very first customer patient until then.)
 ## Scenes build the steps (they know where things are) and await play().
 ## A step is {"text": String, "target": Callable -> Rect2 (optional),
 ## "until": Signal (optional)}. Without "until" the player taps to go on;
@@ -72,10 +69,16 @@ func play(steps: Array) -> void:
 			var done := func() -> void:
 				if token == _token:
 					_advance.emit()
-			until.connect(done, CONNECT_ONE_SHOT)
+			# The signal may carry arguments (a customer, say): drop them.
+			var argc := 0
+			for s in until.get_object().get_signal_list():
+				if s.name == until.get_name():
+					argc = (s.args as Array).size()
+			var cb: Callable = done.unbind(argc) if argc > 0 else done
+			until.connect(cb, CONNECT_ONE_SHOT)
 			await _advance
-			if until.is_connected(done):
-				until.disconnect(done)
+			if until.is_connected(cb):
+				until.disconnect(cb)
 	_overlay.close()
 
 

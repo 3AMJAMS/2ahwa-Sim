@@ -58,6 +58,7 @@ var _t := 0.0
 var _bar := Control.new()
 var _bubble := PanelContainer.new()
 var _bubble_label := Label.new()
+var _bubble_tween: Tween
 var _yaw := 0.0
 ## What they're looking at (world point), for how much longer, and when
 ## they next change what they're doing.
@@ -141,7 +142,7 @@ func _process(delta: float) -> void:
 			if vehicle == null and _walk(delta):
 				arrive()
 		State.WAITING:
-			if not patient and not drink_ready:
+			if not patient and not drink_ready and not being_made:
 				patience = maxf(patience - delta, 0.0)
 				if patience <= 0.0:
 					leave(true)
@@ -326,18 +327,31 @@ func _turn_to(yaw: float, delta: float) -> void:
 func arrive() -> void:
 	state = State.WAITING
 	_bar.visible = true
-	_show_bubble(shout, 4.0)
+	_show_bubble(shout, 2.2, true)
 	ordered.emit()
 
 
-func _show_bubble(text: String, hold: float) -> void:
+## Shows `text` over their head for `hold` seconds; with `then_order`, the
+## bubble then stays up with just the drink's name until they're served.
+func _show_bubble(text: String, hold: float, then_order := false) -> void:
 	_bubble_label.text = text
 	_bubble.visible = true
 	_bubble.modulate.a = 0.0
 	_pin_overlay()
+	if _bubble_tween:
+		_bubble_tween.kill()
 	var t := create_tween()
+	_bubble_tween = t
 	t.tween_property(_bubble, "modulate:a", 1.0, 0.2)
 	t.tween_interval(hold)
+	if then_order:
+		t.tween_callback(func() -> void:
+			if state == State.WAITING:
+				_bubble_label.text = GameData.order_name(item_id, sugar)
+				_bubble.reset_size()
+			else:
+				_bubble.visible = false)
+		return
 	t.tween_property(_bubble, "modulate:a", 0.0, 0.3)
 	t.tween_callback(func() -> void: _bubble.visible = false)
 

@@ -3,8 +3,10 @@ extends Node3D
 ## Brings customers to FIFI, parked in the slow lane (البطيء) by the kerb.
 ## Most come by car, as they do at Cairo's coffee cars: a car pulls up behind
 ## FIFI or stops beside her in the next lane, winds the window down and
-## orders. The rest walk up the pavement to a spot by the trunk. Each
-## customer's bubble and patience bar ride on the street's overlay.
+## orders. The rest walk up the pavement to a spot by the trunk. One
+## customer at a time: the next turns up a little after the last one leaves
+## (sooner with the sign upgrade). Each customer's bubble and patience bar
+## ride on the street's overlay.
 ## While Sayed's first-serve tutorial is pending, a single patient customer
 ## pulls up behind FIFI and orders شاي كشري.
 
@@ -30,10 +32,11 @@ const TUTORIAL_SUGAR := "mazboot"
 const CAR_KINDS := [StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.TAXI,
 	StreetVehicle.Kind.PICKUP, StreetVehicle.Kind.SEDAN, StreetVehicle.Kind.MICROBUS]
 
-## Seconds between arrivals, each customer's patience (Phase D swaps in
-## per-persona patience), and the share who come by car.
-@export var arrival_gap := Vector2(9.0, 18.0)
-@export var patience_range := Vector2(80.0, 110.0)
+## Seconds from one customer leaving to the next setting off (before the
+## sign upgrade), each customer's patience (before the chairs), and the
+## share who come by car.
+@export var arrival_gap := Vector2(1.5, 4.0)
+@export var patience_range := Vector2(25.0, 35.0)
 @export_range(0.0, 1.0) var by_car_share := 0.65
 
 var open := true
@@ -55,13 +58,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not open:
 		return
+	if not customers().is_empty():
+		_wait = _rng.randf_range(arrival_gap.x, arrival_gap.y) * Economy.arrival_factor()
+		return
 	_wait -= delta
 	if _wait > 0.0:
 		return
-	_wait = _rng.randf_range(arrival_gap.x, arrival_gap.y)
+	_wait = 1.0
 	var tutorial := Tutorial.pending("first_serve")
-	if tutorial and not customers().is_empty():
-		return
 	var order := TUTORIAL_ORDER if tutorial else GameData.pick_order(_rng, _last_order)
 	if order.is_empty():
 		return
@@ -99,7 +103,7 @@ func _sugar_for(order: String, tutorial: bool) -> String:
 
 
 func _patience() -> float:
-	return _rng.randf_range(patience_range.x, patience_range.y)
+	return _rng.randf_range(patience_range.x, patience_range.y) * Economy.patience_factor()
 
 
 func _spawn_walker(order: String, slot: int, tutorial: bool) -> void:
@@ -173,15 +177,12 @@ func waiting() -> Array[Customer]:
 	return out
 
 
-## The order to make next: whoever has the least patience left.
-func most_urgent() -> Customer:
-	var best: Customer = null
+## The customer waiting for a drink nobody's making yet, if any.
+func next_order() -> Customer:
 	for c in waiting():
-		if c.drink_ready:
-			continue
-		if best == null or c.patience < best.patience:
-			best = c
-	return best
+		if not c.being_made:
+			return c
+	return null
 
 
 ## Day's over: everyone still here goes (no penalty).
